@@ -5,27 +5,32 @@
 и возвращала новый массив вида:
 [‘10-02-2022’, ‘12-11-2023’]
 */
-const massStr = ['10-02-2022', 'тест', '11/12/2023', '00/13/2022', '41/12/2023'];
+const massParser = ['10-02-2022', 'тест', '11/12/2023', '00/13/2022', '41/12/2023'];
 
-function dateTrue(str) {
-    const mass = str.split('');
-    if (mass.length === 10) {
-        mass[2] = '-';
-        mass[5] = '-';
-        const number1 = Number(mass[0] + mass[1] + '');
-        const number2 = Number(mass[3] + mass[4] + '');
-        if (((number1 > 0 && number1 <= 12) && (number2 > 0 && number2 <= 31)) || 
-        ((number2 > 0 && number2 <= 12) && (number1 > 0 && number1 <= 31))) {
-            return mass.join('');
+function filter(str) {
+    let massFromStr = str.split('');
+    if (massFromStr.length !== 10) {
+        return null;
+    }
+    if (massFromStr[2] === '-') {
+        massFromStr = str.split('-');
+        if ((massFromStr[0] > 0 && massFromStr[0] <= 31) 
+            && (massFromStr[1] > 0 && massFromStr[1] <= 12)) {
+        return massFromStr[0] + '-' + massFromStr[1] + '-' + massFromStr[2];
         }
     }
-    return 'delete';
+    if (massFromStr[2] === '/') {
+        massFromStr = str.split('/');
+        if ((massFromStr[1] > 0 && massFromStr[1] <= 31) 
+            && (massFromStr[0] > 0 && massFromStr[0] <= 12)) {
+        return massFromStr[1] + '-' + massFromStr[0] + '-' + massFromStr[2];
+        }
+    }
+    return null;
 }
 
-function filterDate(mass) {
-    return mass.filter((operation) => {
-        return dateTrue(operation) !== 'delete';
-    });
-}
+const filterMass = massParser.filter((opiration) => {
+    return filter(opiration) !== null;
+}).map((transaction) => filter(transaction));
 
-console.log(filterDate(massStr));
+console.log(filterMass);
